@@ -1,0 +1,1 @@
+1、Spring对像中的destory-method，只有在容器Close的时候，才会对管理的### 单例对象执行对应的销毁方法，
