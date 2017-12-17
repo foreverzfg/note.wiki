@@ -18,3 +18,12 @@
 4、Web应用 启动
 读取web.xml--》创建ServeltContext对象（即Application对象）--》读取context-param中的配置，创建对应的容器--》将容器存入Application中。
 
+5、@Restcontroller=@controller+在每个方法上面加@Responsebody即表示返回的是Json格式。
+
+6、在SpringBoot中，定义一个主类，带Main方法，用@enableAutoConfigration定义自动配置，同时加上@ComponentScan（basePackage="扫描包”）。在Main方法中用SpringApplication.run(主类名.class, Main方法参数）就可以运行了。
+
+7、Springboot默认静态资源需要放在classpath目录下。
+
+8、类上的注解@ConntrollerAdvice，表示这个类用于切换（一般进行异常拦截），在该类的方法上面添加@ResponseBody表示拦截的结果是返回为Json数据，@ExceptionHanlder（RuntimeExcepttion.class）也添加在方法上（表示该方法拦截运行时异常）。
+
+9、ModelMap相当于HttpSelveltRequst，可以放返回给前端的参数addAttribute. jsp是换为Servelt，ftl(freemarke)是换为html
