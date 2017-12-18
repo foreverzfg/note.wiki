@@ -37,3 +37,5 @@
 java -jar target/xxxx.jar    注意，是在项目路径下执行。
 开启远程调试支持：
 java -Xdebug -Xrunjdwp:server=y,transport=dt_socket,address=8000,suspend=n -jar target/myproject-0.0.1-SNAPSHOT.jar
+
+12、模版引擎：动态页面静态化
