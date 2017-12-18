@@ -27,3 +27,13 @@
 8、类上的注解@ConntrollerAdvice，表示这个类用于切换（一般进行异常拦截），在该类的方法上面添加@ResponseBody表示拦截的结果是返回为Json数据，@ExceptionHanlder（RuntimeExcepttion.class）也添加在方法上（表示该方法拦截运行时异常）。
 
 9、ModelMap相当于HttpSelveltRequst，可以放返回给前端的参数addAttribute. jsp是换为Servelt，ftl(freemarke)是换为html
+
+10.@Import 和 @ComponentScan 类似；
+@EnableAutoConfiguration 和 @SpringBootApplication 类似；---注意，只能使用一次，建议用在primary @Configuration class上。
+@SpringBootApplication 等同于默认的属性的 @Configuration, @EnableAutoConfiguration and @ComponentScan。 
+-- 注意，@ComponentScan 不能凭空使用
+
+11、运行fat jar（executable jar）
+java -jar target/xxxx.jar    注意，是在项目路径下执行。
+开启远程调试支持：
+java -Xdebug -Xrunjdwp:server=y,transport=dt_socket,address=8000,suspend=n -jar target/myproject-0.0.1-SNAPSHOT.jar
