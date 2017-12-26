@@ -39,3 +39,9 @@ java -jar target/xxxx.jar    注意，是在项目路径下执行。
 java -Xdebug -Xrunjdwp:server=y,transport=dt_socket,address=8000,suspend=n -jar target/myproject-0.0.1-SNAPSHOT.jar
 
 12、模版引擎：动态页面静态化
+
+13、Ecache，需要在启动类上添加注解（@EnableEache），然后在方法上添加注解@Cache，那么查询结果就会被缓存，清除缓存（要得到ecache.xml里面配置的cache,然后调用clear方法。
+
+14、SpringBoot定时：在启动类上添加注解@EnableScheduled，然后在要定时的方法上面添加注解@Schedule。
+
+15、异步调用：在启动类上添加注解@EnableAsyn,然后在对应的方法上添加@Asyn（方法返回值必须为空），对应的方法就会异步调用。
