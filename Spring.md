@@ -45,3 +45,15 @@ java -Xdebug -Xrunjdwp:server=y,transport=dt_socket,address=8000,suspend=n -jar 
 14、SpringBoot定时：在启动类上添加注解@EnableScheduled，然后在要定时的方法上面添加注解@Schedule。
 
 15、异步调用：在启动类上添加注解@EnableAsyn,然后在对应的方法上添加@Asyn（方法返回值必须为空），对应的方法就会异步调用。
+
+16、SpringBoot获取自定义参数（配置文件的参数值） 在对应的属性上加@Vallue（"${配置项名称}")
+
+17、多环境配置，
+  (1)、在application.properties中添加配置spring.profiles.active=aaa；
+  (2)、新建application-aaa.properites那么所有的配置就会只读application-aaa.properites里面的
+
+18、修改端口、根路径
+server.port=8123
+server.context-path=/basepath
+
+19、SpringBoot打包：需要在Pom.xml里面添加启动主函数的类，否则打包后运行不起，报“缺失主函数”。运行java -jar Jar或War包名。
