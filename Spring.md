@@ -57,3 +57,5 @@ server.port=8123
 server.context-path=/basepath
 
 19、SpringBoot打包：需要在Pom.xml里面添加启动主函数的类，否则打包后运行不起，报“缺失主函数”。运行java -jar Jar或War包名。
+
+20、@Configuration //声明当前类是一个配置类， @ComponentScan("com.zfg.ch1.dl") //扫描包下的使用@Service、@Component,@Repository、@Controller类，并注册为@Bean。 当@Bean注解在方法上时，方法的名称就是Bean的名称
