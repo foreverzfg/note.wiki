@@ -58,4 +58,16 @@ server.context-path=/basepath
 
 19、SpringBoot打包：需要在Pom.xml里面添加启动主函数的类，否则打包后运行不起，报“缺失主函数”。运行java -jar Jar或War包名。
 
-20、@Configuration //声明当前类是一个配置类， @ComponentScan("com.zfg.ch1.dl") //扫描包下的使用@Service、@Component,@Repository、@Controller类，并注册为@Bean。 当@Bean注解在方法上时，方法的名称就是Bean的名称
+20、@Configuration //声明当前类是一个配置类， @ComponentScan("com.zfg.ch1.dl") //扫描包下的使用@Service、@Component,@Repository、@Controller类，并注册为@Bean。 当@Bean注解在方法上时，方法的名称就是Bean的名称; 
+@EnableAspectJAutoProxy注解开启Spring对AspectJ的支持
+
+21、AnnotationConfigApplicationContext 构造方法为被@Configuration注解的类名，这样就可以从这个配置类中获取Bean信息
+ public static void main(String[] args) {
+        AnnotationConfigApplicationContext configApplicationContext = new AnnotationConfigApplicationContext(DiConfig.class); //DiConfig.class中被@Configuration 与@ComponentScan注解，拥有相关的配置信息
+        UseFunctionService service = (UseFunctionService)configApplicationContext.getBean(UseFunctionService.class);
+
+        System.out.println(service.SayHello("aaaa"));
+        configApplicationContext.close();
+    }
+
+
