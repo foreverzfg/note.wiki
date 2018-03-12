@@ -1,2 +1,4 @@
 1、静态方法只能访问静态变量，原因是非静态变量属于对象，静态方法访问时，可能还没有对应的对象；
 2、Java序列化两种方式，一种是直接继承Serializable接口，另外一种是继承Externalizable接口（Externalizable与是继承自Serializable接口，只不过多了两个方法，一个是序列化writeExternal，一个是readExternal，分别用于序列化读与写《可以控制对象序列化哪些字段，哪些不序列化》），
+
+3、方法中的匿名内部类若想访问方法中的变量，那么该变量需要被定义为final
