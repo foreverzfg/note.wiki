@@ -2,3 +2,5 @@
 2、Java序列化两种方式，一种是直接继承Serializable接口，另外一种是继承Externalizable接口（Externalizable与是继承自Serializable接口，只不过多了两个方法，一个是序列化writeExternal，一个是readExternal，分别用于序列化读与写《可以控制对象序列化哪些字段，哪些不序列化》），
 
 3、方法中的匿名内部类若想访问方法中的变量，那么该变量需要被定义为final
+
+4、Java 8 中的另一个变化是引入了默认方法和接口的静态方法，它改变了人们认识类库的方式，接口中的方法也可以包含代码体了。
