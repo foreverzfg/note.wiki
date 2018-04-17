@@ -23,3 +23,21 @@ return albums.collect(groupingBy(album -> album.getMainMusician()));
 }
 
 10、mapping 允许在收集器的容器上执行类似map 的操作。但是需要指明使用什么样的集合类存储结果，比如toList。
+
+11、 Java编译javac Test.java
+     运行 java -Xms120m -Xss128k Test
+     java命令的class文件没有带.class.
+
+12、maven打包时跳过测试 mvn install -DskipTests 或者 mvn install -Dmaven.test.skip=true或者
+<build>  
+    <plugins>  
+      <plugin>  
+        <groupId>org.apache.maven.plugins</groupId>  
+        <artifactId>maven-surefire-plugin</artifactId>  
+        <version>2.18.1</version>  
+        <configuration>  
+          <skipTests>true</skipTests>  
+        </configuration>  
+      </plugin>  
+    </plugins>  
+  </build>  
