@@ -24,3 +24,5 @@
         </plugins>
 
 4、pom.xml中的Scope代表类库与项目的关系，默认为Compile表示编译与打包都需要，Test表示仅在单元测试时需要。Provided表示在编译时需要，代打包阶段不需要（因为项目的目标环境已经提供了），Runtime表示在编译和打包时不需要，但运行时需要（如某个数据库驱动，编译与打包都不需要，但测试应用要连到数据库时就需要此驱动）
+
+5、@Value并不能在任何Spring管理的Bean中使用，因为@Value本身是通过AutoWiredAnnotationBeanPostProcessor实现的，它是BeanPostProcessor接口的实现类，因此任何BeanPostProcessor和BeanFactoryPostProcessor的子类中都不能使用@Value来注入属性，因为那时@Value还没有被处理。
