@@ -26,3 +26,5 @@
 4、pom.xml中的Scope代表类库与项目的关系，默认为Compile表示编译与打包都需要，Test表示仅在单元测试时需要。Provided表示在编译时需要，代打包阶段不需要（因为项目的目标环境已经提供了），Runtime表示在编译和打包时不需要，但运行时需要（如某个数据库驱动，编译与打包都不需要，但测试应用要连到数据库时就需要此驱动）
 
 5、@Value并不能在任何Spring管理的Bean中使用，因为@Value本身是通过AutoWiredAnnotationBeanPostProcessor实现的，它是BeanPostProcessor接口的实现类，因此任何BeanPostProcessor和BeanFactoryPostProcessor的子类中都不能使用@Value来注入属性，因为那时@Value还没有被处理。
+
+6、单元测试时，默认情况下单元测试完毕，事务总是会回滚，有时需要通过灵气库查看数据结果而不需要事务回滚，可以在方法上使用@Rollback（true）。 但我实际上是在单元测试方法上不论加没有加@Rollback，并且无论Rollback（false）或@Rollback（true）,都没有回滚，数据都入库了。但在方法上加上Transactional注解，数据就没有入库，数据执行了回流，保持原来。“@Transactional”注解有两个出处，一是来自JAVA官方，包名为“javax.transaction”，一是来自Spring Framework，包名为“org.springframework.transaction.annotation”，在Spring框架中，大部分的情况下，它们都可以交换使用，效果是等价的，只不过Spring Framework提供的“@Transactional”功能更强，粒度更细，例如支持“TransactionManager”的配置、支持隔离性（isolation）、只读（isolation）、超时(timeout)等特性，所以如果希望更高控制力度的事务管理，那么Spring Framework的“@Transactional”将是你的最佳选择，如果更多考虑扩展性、兼容性的话，那么JAVA官方“@Transactional”当仁不让。
