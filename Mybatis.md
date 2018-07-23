@@ -52,11 +52,11 @@ public class OnLineDSConfig {
 
 2、mybatis同一份mapper.xml文件支持不同数据库
 有些情况下在mapper.xml文件中相同功能的Sql语句在不同数据库下有不同的写法，这时可能用mybatis的bind属性。
-<bind name="dbtype" value="${configDBType}"/>
-        <if test="dbtype==1">
-            order by type desc
-        </if>
-        <if test="dbtype==3">
-            order by type asc
-        </if>
+**<bind name="dbtype" value="${configDBType}"/>**
+        **<if test="dbtype==1">**
+            **order by type desc**
+        **</if>**
+        **<if test="dbtype==3">**
+            **order by type asc**
+        **</if>**
 其中configDBType为自定义属性，将其值绑定到变量dbtype上，当dbtype值为1时，降序排列、为3时升序排列。
