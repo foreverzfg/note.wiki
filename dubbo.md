@@ -1,0 +1,3 @@
+1、服务发布正常、能够被消费者调用，但Dubbo管理台上没有服务信息，原因是生产者和消费者的配置文件中如果没有显式指明分组，默认的group就为dubbo，因此Dubbo管理台可能发现服务。但由于在服务提供的配置文件中对registry显式指明了group分组，因此管理控制台的配置中如果没有声明group与provider、consumer的group一致，那么就找不到对应的服务。解决步骤：a）、在webapps/ROOT/WEB-INF/dubbo.properties文件下添加
+dubbo.registry.group=这是需要查看的分组
+b)、在webapps\dubbo-admin-2.5.5\WEB-INF\classes\META-INF\spring下的dubbo-admin.xml文件中的dubbo:registry节点中添加group="${dubbo.registry.group}"。重启Dubbo维护台即可。
