@@ -2,9 +2,8 @@
 
 SpringBoot2.X整合JPA/Hibernate过程中出现的问题，如下所示：
 
-No serializer found for class org.hibernate.proxy.pojo.javassist.JavassistLazyInitializer 
-and no properties discovered to create BeanSerializer 
-(to avoid exception, disable SerializationConfig.Feature.FAIL_ON_EMPTY_BEANS) 
+2018-10-26 22:39:31.091  WARN 8444 --- [nio-8000-exec-3] .w.s.m.s.DefaultHandlerExceptionResolver : Failed to write HTTP message: org.springframework.http.converter.HttpMessageNotWritableException: Could not write JSON: No serializer found for class org.hibernate.proxy.pojo.javassist.JavassistLazyInitializer and no properties discovered to create BeanSerializer (to avoid exception, disable SerializationFeature.FAIL_ON_EMPTY_BEANS); nested exception is com.fasterxml.jackson.databind.JsonMappingException: No serializer found for class org.hibernate.proxy.pojo.javassist.JavassistLazyInitializer and no properties discovered to create BeanSerializer (to avoid exception, disable SerializationFeature.FAIL_ON_EMPTY_BEANS) (through reference chain: zfg.microservice.provider.user.dto.User_$$_jvst603_0["handler"])
+
 
 问题背景为使用jackjson将对象json化的时候出现的错误。
 
